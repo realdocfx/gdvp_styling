@@ -54,4 +54,5 @@
   /* ---- Rhythm ----------------------------------------------------------- */
   --gap: 14px;
   --radius: 0; /* the era has no rounded corners — keep it square everywhere */
+  --content: 980px; /* max reading width for centered content columns */
 }

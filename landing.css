@@ -1,0 +1,351 @@
+/* ==========================================================================
+   GDVP marketing landing (/hello) — the elevated Netscape/Mosaic organisms.
+   Part of the styling SSOT. Consumes tokens.css (load it FIRST); this file holds
+   ONLY the landing-specific components (hero, scope, founder price, etc.).
+   Moved here from gdvp-server-web/web/src/netscape.css so no CSS lives outside
+   the gdvp_styling repo.
+   ========================================================================== */
+/* ================================================================
+ * GDVP /hello — Netscape / NCSA Mosaic aesthetic, elevated.
+ *
+ * Built on the EXACT token system of the license-server stylesheet
+ * (server/app/static/style.css): #c0c0c0 chrome, #fff/#808080/#404040
+ * bevels, Times New Roman body, Courier New mono, classic blue/violet
+ * links, outset/inset Win95 group-boxes. Same family — so /hello reads
+ * as the same product as the portal — but taken to a state-of-the-art
+ * finish: a design-token layer, true double-bevels, a typographic scale,
+ * focus-visible accessibility, honored prefers-reduced-motion, crisp
+ * grooved tables, and the landing-only organisms (scope, founder price).
+ *
+ * No web fonts. No external requests. One stylesheet. This IS the
+ * "90's DNA, low compute, low data" claim, rendered.
+ * ================================================================ */
+
+/* ---- Design tokens (the Mosaic palette, named once) -------------------- */
+/* ---- Reset + body ------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--silver);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  /* a faint period "tiled background" feel without an image request */
+  background-image: linear-gradient(0deg, rgba(255,255,255,0.04), rgba(0,0,0,0.04));
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: var(--content); margin: 0 auto; padding: 14px 18px 56px; }
+
+/* ---- Links: blue, visited violet, active red — always underlined ------- */
+a { color: var(--link); text-decoration: underline; }
+a:visited { color: var(--visited); }
+a:active { color: var(--active); }
+a:focus-visible, .cta:focus-visible, button:focus-visible {
+  outline: 2px dotted var(--ink); outline-offset: 2px;
+}
+
+/* ---- Typographic scale ------------------------------------------------- */
+h1, h2, h3, h4 { font-family: "Times New Roman", Times, serif; font-weight: bold; color: var(--ink); }
+h1 { font-size: 30px; letter-spacing: .4px; margin: .2em 0 .15em; }
+h2 {
+  font-size: 21px; letter-spacing: .3px; margin: 1.3em 0 .5em;
+  border-bottom: 2px groove var(--hi); padding-bottom: 3px;
+}
+h3 { font-size: 17px; margin: 1em 0 .25em; }
+p { margin: .65em 0; }
+.muted { color: var(--ink-soft); font-size: .9em; }
+.center { text-align: center; }
+.ok-text { color: var(--ok); font-weight: bold; }
+.spec { font-family: "Courier New", Courier, monospace; font-size: 12px; color: #333; line-height: 1.4; }
+.mono, code, kbd { font-family: "Courier New", Courier, monospace; }
+code { color: var(--mono-ink); word-break: break-word; }
+
+hr {
+  border: none; height: 0; margin: 16px 0;
+  border-top: 2px groove var(--hi);
+}
+
+/* ---- Bevel system: authentic Win95 double-edge group-boxes ------------- *
+ * Outer ring uses border-color tricks; an inset box-shadow adds the second
+ * (inner) edge for true faux-3D depth that the era's chrome actually had.  */
+.card {
+  background: var(--panel);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);     /* outset */
+  box-shadow: inset 1px 1px 0 #e8e8e8, inset -1px -1px 0 var(--mid);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.card.callout { background: #e4e4d4; }            /* tinted aside (server parity) */
+.card h3 { font-size: 17px; border-bottom: 1px solid var(--mid); padding-bottom: 3px; margin-top: 0; }
+
+.inset {
+  background: var(--silver);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);     /* sunken */
+  box-shadow: inset 1px 1px 0 var(--mid), inset -1px -1px 0 #e8e8e8;
+  padding: 10px 12px; margin: 12px 0;
+}
+
+/* ---- Header / hero ----------------------------------------------------- */
+.hero { text-align: center; position: relative; }
+.lang-btn {
+  position: absolute; top: 10px; right: 12px;
+  font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 14px;
+  text-decoration: none; color: var(--ink); background: var(--silver);
+  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: inset 1px 1px 0 #e8e8e8; padding: 2px 10px;
+}
+.lang-btn:visited { color: var(--ink); }
+.lang-btn:hover { filter: brightness(1.05); }
+.lang-btn:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.logo {
+  display: block; margin: 2px auto 8px; height: auto; max-width: 168px;
+  border: 2px solid; border-color: var(--mid) var(--hi) var(--hi) var(--mid);
+  box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi);
+  background: var(--silver); padding: 3px;
+}
+.hero-h1 { margin: .1em 0 .1em; }
+.hero-tag { font-style: italic; font-size: 18px; margin: 0 0 .4em; }
+
+/* ---- Audio Demo Banner ------------- */
+.audio-demo-banner {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--bg-muted, #111);
+  border-bottom: 1px solid var(--border, #333);
+}
+
+.audio-demo-container {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.audio-demo-prompt {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+}
+
+.audio-demo-container audio {
+  width: 100%;
+  border-radius: 4px; /* Soften default browser player edges */
+  margin-bottom: 1.5rem;
+}
+
+.button--accent {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  background: var(--accent, #fff);
+  color: #000;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.button--accent:hover,
+.button--accent:focus {
+  opacity: 0.85;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---- Tables: grooved cells, flat header, zebra, row hover -------------- */
+table.specs { border-collapse: collapse; width: 100%; margin: 10px 0; background: var(--field); }
+table.specs caption { caption-side: top; text-align: left; font-style: italic; color: var(--ink-soft); padding: 0 0 6px; }
+table.specs th, table.specs td {
+  border: 2px groove var(--hi); padding: 6px 9px; text-align: left; vertical-align: top; font-size: 15px;
+}
+table.specs th { background: var(--mid); color: var(--hi); font-weight: bold; letter-spacing: .3px; }
+table.specs td.cap { font-family: "Courier New", Courier, monospace; width: 40%; color: var(--ink); }
+table.specs tr:nth-child(even) td { background: #d8d8d8; }
+table.specs tbody tr:hover td { background: #cfe0cf; }
+
+/* ---- Feature blocks (benefit-first, spec small-print) ------------------ */
+.feature { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px dotted var(--mid); }
+.feature:last-child { border-bottom: none; padding-bottom: 0; }
+.feature h3 { margin: 0 0 3px; }
+.feature p { margin: 2px 0 5px; }
+
+/* ---- Oscilloscope (the /hello-only organism) --------------------------- */
+.scope-wrap { text-align: center; margin: 4px 0; }
+canvas.scope {
+  display: block; width: 100%; max-width: 760px; height: 210px; margin: 0 auto;
+  background: #000;
+  border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--mid);
+  image-rendering: pixelated;
+}
+.scope-cap { font-family: "Courier New", Courier, monospace; font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+
+/* ---- Pricing / CTA ----------------------------------------------------- */
+.price-row { text-align: center; margin: 10px 0 6px; }
+.price-big { font-size: 40px; font-weight: bold; letter-spacing: -.5px; }
+.price-strike { font-size: 22px; color: var(--ink-soft); text-decoration: line-through; margin-left: 12px; }
+.price-unit { font-size: 16px; color: var(--ink-soft); font-style: italic; }
+
+.cta {
+  display: inline-block; cursor: pointer; text-decoration: none;
+  font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 19px; color: var(--ink);
+  background: var(--silver);
+  border: 3px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: inset 1px 1px 0 #e8e8e8, inset -2px -2px 0 var(--mid);
+  padding: 9px 22px; margin: 10px 0;
+  transition: filter .08s ease;
+}
+.cta:visited { color: var(--ink); }
+.cta:hover { filter: brightness(1.04); }
+.cta:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); box-shadow: inset 2px 2px 0 var(--mid); }
+.cta.secondary { font-size: 16px; padding: 6px 16px; }
+
+/* ---- Steps (numbered, server parity) ----------------------------------- */
+.steps-table { width: 100%; border-collapse: collapse; }
+.steps-table td { padding: 8px; vertical-align: top; line-height: 1.5; }
+.steps-table tr + tr td { border-top: 1px solid #b0b0b0; }
+.step-n {
+  width: 1%; white-space: nowrap; text-align: center;
+  font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 20px;
+  color: var(--ink); padding-right: 14px;
+}
+
+/* ---- Slogan strip ------------------------------------------------------ */
+.slogan { text-align: center; font-style: italic; font-size: 17px; margin: .3em 0; color: var(--ink); }
+
+/* ---- Footer furniture: Netscape-era trimmings -------------------------- */
+.foot { text-align: center; font-size: 13px; margin-top: 24px; padding-top: 14px;
+  border-top: 2px groove var(--hi); color: var(--ink-soft); }
+.foot .badge, .foot .counter { display: inline-block; margin: 4px; }
+.foot .badge {
+  background: var(--silver); padding: 2px 10px;
+  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+}
+.foot .counter {
+  font-family: "Courier New", Courier, monospace; letter-spacing: 3px;
+  background: #000; color: var(--phosphor); padding: 2px 8px;
+  border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.foot .stamp { font-style: italic; display: block; margin-top: 8px; }
+
+/* ---- Interactive: tabs / selectors (JS branching) ---------------------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.tab {
+  cursor: pointer; font-family: "Times New Roman", Times, serif; font-size: 14px; color: var(--ink);
+  background: var(--silver);
+  border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: inset 1px 1px 0 #e8e8e8;
+  padding: 4px 13px;
+}
+.tab:hover { filter: brightness(1.04); }
+.tab.active {
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--mid);
+  background: var(--panel); font-weight: bold;
+}
+.bullets { margin: 6px 0; padding-left: 22px; }
+.bullets li { margin: 5px 0; }
+
+/* ---- Interactive: accordion (progressive disclosure) ------------------- */
+.acc-item { border-bottom: 1px solid var(--mid); }
+.acc-item:last-child { border-bottom: none; }
+.acc-head {
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  width: 100%; text-align: left; padding: 9px 2px; margin: 0;
+  background: none; border: none; color: var(--ink);
+  font-family: "Times New Roman", Times, serif; font-size: 16px; font-weight: bold;
+}
+.acc-head:hover { color: var(--link); }
+.acc-mark { font-family: "Courier New", Courier, monospace; color: var(--ink-soft); font-weight: normal; }
+.acc-body { padding: 0 2px 11px; }
+.acc-body p { margin: 2px 0; }
+
+/* ---- Founder quote ----------------------------------------------------- */
+blockquote.founder {
+  margin: 12px 0; padding: 10px 18px; border-left: 4px solid var(--mid);
+  font-style: italic; font-size: 18px; line-height: 1.5;
+}
+blockquote.founder cite { display: block; font-style: normal; font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+
+/* ---- UI screenshot frame ----------------------------------------------- */
+.ui-shot {
+  display: block; width: 100%; max-width: 641px; margin: 6px auto 4px;
+  image-rendering: pixelated; background: #000;
+  border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--mid);
+}
+
+/* ---- Inline toggle (text button styled as a period link) --------------- */
+.toggle-link {
+  background: none; border: none; cursor: pointer; padding: 0;
+  color: var(--link); text-decoration: underline;
+  font-family: "Times New Roman", Times, serif; font-size: 16px;
+}
+.toggle-link:hover { color: var(--visited); }
+
+/* ---- Two-column layout: side menu + content ---------------------------- */
+.layout { display: flex; gap: 22px; align-items: flex-start; margin-top: 14px; }
+.sidemenu { flex: 0 0 186px; width: 186px; position: sticky; top: 10px; align-self: flex-start; }
+.sidemenu .panel-inset { margin: 0; padding: 10px 12px; }
+.menu-h { font-size: 14px; margin: 10px 0 4px; border-bottom: 1px solid var(--mid); padding-bottom: 2px; }
+.menu-h:first-child { margin-top: 0; }
+.sidemenu ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.sidemenu li { margin: 4px 0; line-height: 1.3; }
+.sidemenu a { font-size: 14px; text-decoration: none; }
+.sidemenu a:hover { text-decoration: underline; }
+.content { flex: 1 1 auto; min-width: 0; }
+
+/* ---- Fig. 0 — annotated main window + legend --------------------------- */
+.fig0-img {
+  display: block; width: 100%; background: #fff;
+  border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--mid);
+}
+.legend { margin: 12px 0 0; }
+.legend-row {
+  display: grid; grid-template-columns: 210px 1fr; gap: 10px;
+  padding: 6px 0; border-top: 1px dotted var(--mid);
+}
+.legend-row:first-child { border-top: none; }
+.legend dt { font-family: "Courier New", Courier, monospace; font-weight: bold; font-size: 14px; }
+.legend dd { margin: 0; font-size: 15px; }
+
+/* ---- Anatomy part illustrations (small UI panels, upscaled crisply) ----- */
+.part-fig { margin: 4px 0 12px; text-align: center; }
+.part-img {
+  display: block; margin: 0 auto; width: 100%; max-width: 440px; image-rendering: pixelated;
+  background: #c8c8c8;
+  border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: inset 1px 1px 0 var(--mid);
+}
+.part-h {
+  font-size: 13px; margin: 12px 0 3px; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: .6px; border-bottom: 1px solid var(--mid); padding-bottom: 2px;
+}
+
+/* ---- Motion / responsive ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-strip > span { animation: none; padding-left: 0; white-space: normal; }
+}
+@media (max-width: 760px) {
+  .layout { display: block; }
+  .sidemenu { width: auto; position: static; flex: none; margin-bottom: 14px; }
+  .sidemenu ul { columns: 2; }
+  .legend-row { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 15px; }
+  h1, .price-big { font-size: 26px; }
+  table.specs td.cap { width: auto; white-space: normal; }
+  canvas.scope { height: 150px; }
+}
