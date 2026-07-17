@@ -1,0 +1,65 @@
+/* ==========================================================================
+   GDVP Markdown skin — Netscape / Mosaic overlay for MkDocs Material and the
+   CMS live-preview pane (anything rendered inside `.md-typeset`).
+
+   Consumes tokens.css (load it FIRST). For the Knowledge Base it is listed in
+   mkdocs.yml `extra_css` AFTER Material so it overrides the theme; the CMS SPA
+   imports it for its Markdown preview. Light-only — the era had no dark mode.
+   ========================================================================== */
+
+/* ---- Type: Times body, Courier mono ------------------------------------ */
+body, input, button, .md-typeset { font-family: var(--font-body) !important; }
+code, kbd, pre,
+.md-typeset code, .md-typeset kbd, .md-typeset pre { font-family: var(--font-mono) !important; }
+
+/* ---- Page canvas: silver + faint tiled gradient ------------------------ */
+body {
+  background: var(--silver) !important;
+  background-image: linear-gradient(0deg, rgba(255,255,255,.04), rgba(0,0,0,.04)) !important;
+}
+
+/* ---- Links: classic blue / violet / red, underlined -------------------- */
+.md-typeset a { color: var(--link) !important; text-decoration: underline; }
+.md-typeset a:visited { color: var(--visited) !important; }
+.md-typeset a:active  { color: var(--active) !important; }
+
+/* ---- Headings: Times bold + grooved underline -------------------------- */
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-typeset h5 {
+  font-family: var(--font-body) !important; font-weight: bold; color: var(--ink);
+}
+.md-typeset h1, .md-typeset h2 { border-bottom: 2px groove var(--hi); padding-bottom: 3px; }
+.md-typeset hr { border: none; border-top: 2px groove var(--hi); }
+
+/* ---- Code: sunken navy-on-field ---------------------------------------- */
+.md-typeset code { background: var(--field) !important; color: var(--mono-ink) !important; border-radius: 0; }
+.md-typeset pre > code { border: none !important; }
+.md-typeset pre {
+  background: var(--field) !important;
+  border: 2px solid; border-color: var(--bevel-in);
+  box-shadow: inset 1px 1px 0 var(--mid), inset -1px -1px 0 #e8e8e8;
+  border-radius: 0 !important;
+}
+
+/* ---- Tables: grooved cells, flat header, zebra, green hover ------------ */
+.md-typeset table:not([class]) {
+  background: var(--field); border: 2px groove var(--hi);
+  border-collapse: collapse; border-radius: 0;
+}
+.md-typeset table:not([class]) th, .md-typeset table:not([class]) td {
+  border: 2px groove var(--hi); padding: 6px 9px;
+}
+.md-typeset table:not([class]) th { background: var(--mid); color: var(--hi); font-weight: bold; }
+.md-typeset table:not([class]) tr:nth-child(even) td { background: #d8d8d8; }
+.md-typeset table:not([class]) tbody tr:hover td { background: #cfe0cf; }
+
+/* ---- Buttons: raised CTAs ---------------------------------------------- */
+.md-typeset .md-button {
+  background: var(--silver) !important; color: var(--ink) !important;
+  border: 2px solid !important; border-color: var(--bevel-out) !important;
+  box-shadow: inset 1px 1px 0 #e8e8e8 !important; border-radius: 0 !important; font-weight: bold;
+}
+.md-typeset .md-button:active {
+  border-color: var(--bevel-in) !important; box-shadow: inset 1px 1px 0 var(--mid) !important;
+}
+
+.md-typeset mark { background: #ffff80 !important; color: var(--ink) !important; }
